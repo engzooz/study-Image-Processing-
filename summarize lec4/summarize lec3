@@ -1,0 +1,159 @@
+=========================================================================
+1) ملف Lecture_04.m
+=========================================================================
+% HSV example -> تعليق عن تحويل صورة RGB لنظام HSV.
+% a = imread('pepper.png'); -> يقرأ صورة pepper.png في a.
+% imtool(a); -> يعرض الصورة الأصلية.
+% b = rgb2hsv(a); -> يحول a من RGB إلى HSV ويخزن الناتج في b.
+% H = b(:,:,1); -> يستخرج قناة Hue (اللون).
+% S = b(:,:,2); -> يستخرج قناة Saturation (التشبع).
+% V = b(:,:,3); -> يستخرج قناة Value (القيمة/الإضاءة).
+% imtool(b), imtool(H), imtool(S), imtool(V); -> يعرض الصورة المحولة والقنوات الثلاث.
+
+% YCbCr example -> تعليق عن تحويل RGB لنظام YCbCr.
+% a = imread('pepper.png'); -> يقرأ pepper.png في a.
+% imtool(a); -> يعرض الصورة الأصلية.
+% c = rgb2ycbcr(a); -> يحول a إلى YCbCr في c.
+% Y = c(:,:,1); -> يستخرج قناة الإضاءة Y.
+% Cb = c(:,:,2); -> يستخرج قناة الفرق اللوني الأزرق Cb.
+% Cr = c(:,:,3); -> يستخرج قناة الفرق اللوني الأحمر Cr.
+% imtool(c), imtool(Y), imtool(Cb), imtool(Cr); -> يعرض c والقنوات الثلاث.
+
+% YIQ example -> تعليق عن تحويل RGB لنظام YIQ (عبر rgb2ntsc).
+% a = imread('pepper.png'); -> يقرأ pepper.png في a.
+% imtool(a); -> يعرض الصورة الأصلية.
+% d = rgb2ntsc(a); -> يحول a إلى نظام NTSC/YIQ في d.
+% Y = d(:,:,1); -> يستخرج قناة الإضاءة Y.
+% I = d(:,:,2); -> يستخرج قناة I.
+% Q = d(:,:,3); -> يستخرج قناة Q.
+% imtool(d), imtool(Y), imtool(I), imtool(Q); -> يعرض d والقنوات الثلاث.
+
+% Crooping (61,61) to (110, 110) -> تعليق عن قص جزء من الصورة.
+% a=imread('pepper.png'); -> يقرأ pepper.png في a.
+% b=zeros(50,100,3,'uint8'); -> ينشئ مصفوفة أصفار 50×100×3 نوع uint8.
+% r = 61; -> مؤشر صف البداية في a.
+% c = 61; -> مؤشر عمود البداية في a.
+% for i=1:size(b,1) -> لوب على صفوف b.
+%     c=61; -> يعيد ضبط مؤشر العمود c إلى 61 في كل صف.
+%     for j=1:size(b,2) -> لوب على أعمدة b.
+%          b(i,j,1) = a(r,c,1); -> ينسخ قناة الأحمر من (r,c) إلى b.
+%          b(i,j,2) = a(r,c,2); -> ينسخ قناة الأخضر من (r,c) إلى b.
+%          b(i,j,3) = a(r,c,3); -> ينسخ قناة الأزرق من (r,c) إلى b.
+%          b(i,j,1:3) = a(r,c,1:3); -> ينسخ القنوات الثلاث دفعة واحدة من (r,c) إلى b.
+%          c=c+1; -> ينتقل للعمود التالي في a.
+%     r=r+1; -> ينتقل للصف التالي في a.
+% imtool(a), imtool(b); -> يعرض الصورة الأصلية والجزء المقصوص b.
+
+% a=imread('pepper.png'); -> يقرأ pepper.png في a.
+% b2(1:50,1:50,1:3)=a(61:110,61:110,1:3); -> يقص مباشرة منطقة الصفوف 61:110 والأعمدة 61:110 في b2.
+% imtool(a), imtool(b2); -> يعرض الصورة الأصلية وb2.
+
+% Conversion from Color Image to Grayscale Image -> تحويل صورة ملونة لرمادية.
+% Method -> عرض القنوات الثلاث منفصلة.
+% a=imread('pepper.png'); -> يقرأ pepper.png في a.
+% imtool(a); -> يعرض الصورة الملونة.
+% imtool(a(:,:,1)); -> يعرض القناة الحمراء كصورة رمادية.
+% imtool(a(:,:,2)); -> يعرض القناة الخضراء كصورة رمادية.
+% imtool(a(:,:,3)); -> يعرض القناة الزرقاء كصورة رمادية.
+
+% Average Method -> طريقة المتوسط للتحويل لرمادي.
+% a=imread('pepper.png'); -> يقرأ pepper.png في a.
+% b1=zeros(200,200,'uint8'); -> مصفوفة أصفار 200×200 نوع uint8.
+% for i=1:size(a,1) -> لوب على صفوف a.
+%     for j=1:size(a,2) -> لوب على أعمدة a.
+%          b1(i,j)=(a(i,j,1)+a(i,j,2)+a(i,j,3))/3; -> يحسب متوسط القنوات الثلاث (قد يحدث overflow في uint8 قبل القسمة).
+% imtool(a), imtool(b1); -> يعرض a وb1.
+
+% a=imread('pepper.png'); -> يقرأ pepper.png في a.
+% b1=zeros(200,200,'uint8'); -> مصفوفة أصفار 200×200 نوع uint8.
+% for i=1:size(a,1) -> لوب على صفوف a.
+%     for j=1:size(a,2) -> لوب على أعمدة a.
+%          b1(i,j)=a(i,j,1)/3+a(i,j,2)/3+a(i,j,3)/3; -> يقسم كل قناة على 3 أولاً ثم يجمع لتفادي الـ overflow.
+% imtool(a), imtool(b1); -> يعرض a وb1.
+
+
+=========================================================================
+كود Lecture_04.m كامل بدون شرح
+=========================================================================
+% HSV example
+% a = imread('pepper.png');
+% imtool(a);
+% b = rgb2hsv(a);
+% H = b(:,:,1);
+% S = b(:,:,2);
+% V = b(:,:,3);
+% imtool(b), imtool(H), imtool(S), imtool(V);
+
+%----------------------------------------------------------------
+% YCbCr example
+% a = imread('pepper.png');
+% imtool(a);
+% c = rgb2ycbcr(a);
+% Y = c(:,:,1);
+% Cb = c(:,:,2);
+% Cr = c(:,:,3);
+% imtool(c), imtool(Y), imtool(Cb), imtool(Cr);
+
+%----------------------------------------------------------------
+% YIQ example
+% a = imread('pepper.png');
+% imtool(a);
+% d = rgb2ntsc(a);
+% Y = d(:,:,1);
+% I = d(:,:,2);
+% Q = d(:,:,3);
+% imtool(d), imtool(Y), imtool(I), imtool(Q);
+
+%----------------------------------------------------------------
+% Crooping (61,61) to (110, 110)
+% a=imread('pepper.png');
+% b=zeros(50,100,3,'uint8');
+% r = 61; 
+% c = 61;
+% for i=1:size(b,1)
+%     c=61;
+%     for j=1:size(b,2)
+% %          b(i,j,1) = a(r,c,1);
+% %          b(i,j,2) = a(r,c,2);
+% %          b(i,j,3) = a(r,c,3);
+%          b(i,j,1:3) = a(r,c,1:3);
+%          c=c+1;
+%     end
+%     r=r+1;
+% end
+% imtool(a), imtool(b);
+
+% a=imread('pepper.png');
+% b2(1:50,1:50,1:3)=a(61:110,61:110,1:3);
+% imtool(a), imtool(b2);
+
+%----------------------------------------------------------------
+% Conversion from Color Image to Grayscale Image
+
+% Method 
+% a=imread('pepper.png');
+% imtool(a);
+% imtool(a(:,:,1));
+% imtool(a(:,:,2));
+% imtool(a(:,:,3));
+
+% Average Method
+% a=imread('pepper.png');
+% b1=zeros(200,200,'uint8');
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b1(i,j)=(a(i,j,1)+a(i,j,2)+a(i,j,3))/3;
+%     end
+% end
+% imtool(a), imtool(b1);
+
+% a=imread('pepper.png');
+% b1=zeros(200,200,'uint8');
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b1(i,j)=a(i,j,1)/3+a(i,j,2)/3+a(i,j,3)/3;
+%     end
+% end
+% imtool(a), imtool(b1);
+
+%----------------------------------------------------------------
