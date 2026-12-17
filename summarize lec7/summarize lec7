@@ -1,0 +1,198 @@
+=========================================================================
+شرح ملف Lecture_07.m بالعامية المصرية
+=========================================================================
+% Brightness -> تعليق عن تعديل الإضاءة (Brightness).
+% a=imread('pepper.png'); -> يقرأ صورة pepper.png في a.
+% b1=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار بنفس أبعاد a وثلاث قنوات نوع uint8.
+% B=50; -> قيمة التفتيح (+50).
+% for i=1:size(a,1) -> لوب على صفوف a.
+%     for j=1:size(a,2) -> لوب على أعمدة a.
+%          b1(i,j,:)=a(i,j,:)+B; -> يزود 50 على كل القنوات لتفتيح الصورة.
+% b2=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار أخرى بنفس أبعاد a.
+% B=-50; -> قيمة التغميق (-50).
+% for i=1:size(a,1) -> لوب على صفوف a.
+%     for j=1:size(a,2) -> لوب على أعمدة a.
+%          b2(i,j,:)=a(i,j,:)+B; -> ينقص 50 من كل القنوات لتغميق الصورة.
+% imtool(a), imtool(b1), imtool(b2); -> يعرض الصورة الأصلية والمفتحة والمغمقة.
+
+% Contrast -> تعليق عن تعديل التباين (Contrast).
+% a=imread('pepper.png'); -> يقرأ pepper.png في a.
+% b1=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار بنفس أبعاد a.
+% A=5; -> معامل تباين عالي (5) بيزود الفرق بين الفاتح والغامق.
+% for i=1:size(a,1) -> لوب على صفوف a.
+%     for j=1:size(a,2) -> لوب على أعمدة a.
+%          b1(i,j,:)=a(i,j,:)*A; -> يضرب كل بكسل في 5.
+% b2=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار أخرى بنفس أبعاد a.
+% A=0.8; -> معامل تباين أقل من 1 (0.8) بيقلل التباين.
+% for i=1:size(a,1) -> لوب على صفوف a.
+%     for j=1:size(a,2) -> لوب على أعمدة a.
+%          b2(i,j,:)=a(i,j,:)*A; -> يضرب كل بكسل في 0.8.
+% imtool(a), imtool(b1), imtool(b2); -> يعرض الأصلية والصور بعد تعديل التباين.
+
+% Brightness vs Contrast -> مقارنة بين الإضاءة والتباين.
+% a=imread('pepper.png'); -> يقرأ pepper.png في a.
+% b1=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار لنتيجة الإضاءة.
+% B=70; -> قيمة إضاءة +70.
+% for i=1:size(a,1) -> لوب على الصفوف.
+%     for j=1:size(a,2) -> لوب على الأعمدة.
+%          b1(i,j,:)=a(i,j,:)+B; -> يجمع 70 على كل القنوات.
+% b2=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار لنتيجة التباين.
+% A=1.8; -> معامل تباين 1.8.
+% for i=1:size(a,1) -> لوب على الصفوف.
+%     for j=1:size(a,2) -> لوب على الأعمدة.
+%          b2(i,j,:)=a(i,j,:)*A; -> يضرب كل القنوات في 1.8.
+% imtool(a), imtool(b1), imtool(b2); -> يعرض الأصلية ونتيجة الإضاءة ونتيجة التباين.
+
+% Brightness & Contrast -> دمج الإضاءة والتباين ومقارنة ترتيب العمليات.
+% a=imread('pepper.png'); -> يقرأ pepper.png في a.
+% b1=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار لـ b1.
+% B=70; -> قيمة الإضاءة.
+% A=1.8; -> قيمة التباين.
+% for i=1:size(a,1) -> لوب على الصفوف.
+%     for j=1:size(a,2) -> لوب على الأعمدة.
+%          b1(i,j,:)=A*a(i,j,:)+B; -> يضرب في التباين A أولاً ثم يجمع الإضاءة B.
+% b2=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار لـ b2.
+% for i=1:size(a,1) -> لوب على الصفوف.
+%     for j=1:size(a,2) -> لوب على الأعمدة.
+%          b2(i,j,:)=a(i,j,:)*A; -> يضرب في التباين A فقط.
+% b3=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار لـ b3.
+% for i=1:size(a,1) -> لوب على الصفوف.
+%     for j=1:size(a,2) -> لوب على الأعمدة.
+%          b3(i,j,:)=a(i,j,:)+B; -> يجمع الإضاءة B فقط.
+% b4=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار لـ b4.
+% for i=1:size(a,1) -> لوب على الصفوف.
+%     for j=1:size(a,2) -> لوب على الأعمدة.
+%          b4(i,j,:)=A*(a(i,j,:)+B); -> يجمع الإضاءة B أولاً ثم يضرب في التباين A (الناتج أفتح/أشد تبايناً من b1).
+% imtool(a), imtool(b1), imtool(b2), imtool(b3), imtool(b4); -> يعرض الصورة الأصلية والأربع نتائج للمقارنة.
+
+% Negation -> عكس ألوان الصورة (Negative).
+%Color Image -> لصورة ملونة.
+% a=imread('pepper.png'); -> يقرأ pepper.png في a.
+% b1=zeros(size(a,1),size(a,2),3,'uint8'); -> مصفوفة أصفار ثلاثية القنوات بنفس أبعاد a.
+% for i=1:size(a,1) -> لوب على الصفوف.
+%     for j=1:size(a,2) -> لوب على الأعمدة.
+%          b1(i,j,:)=255-a(i,j,:); -> يطرح قيمة كل بكسل من 255 لعكس الألوان.
+% imtool(a), imtool(b1); -> يعرض الأصلية والمعكوسة.
+
+% Grayscale Image -> لصورة رمادية.
+% a=imread('testgray.png'); -> يقرأ testgray.png في a.
+% b1=zeros(size(a,1),size(a,2),'uint8'); -> مصفوفة أصفار ثنائية الأبعاد بنفس أبعاد a.
+% for i=1:size(a,1) -> لوب على الصفوف.
+%     for j=1:size(a,2) -> لوب على الأعمدة.
+%          b1(i,j)=255-a(i,j); -> يطرح قيمة كل بكسل من 255 لعكس درجات الرمادي.
+% imtool(a), imtool(b1); -> يعرض الرمادية الأصلية والمعكوسة.
+
+
+=========================================================================
+كود Lecture_07.m كامل بدون شرح
+=========================================================================
+% Brightness
+% a=imread('pepper.png');
+% b1=zeros(size(a,1),size(a,2),3,'uint8');
+% B=50;
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b1(i,j,:)=a(i,j,:)+B;
+%     end
+% end
+% b2=zeros(size(a,1),size(a,2),3,'uint8');
+% B=-50;
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b2(i,j,:)=a(i,j,:)+B;
+%     end
+% end
+% imtool(a), imtool(b1), imtool(b2);
+
+%----------------------------------------------------------------
+% Contrast
+% a=imread('pepper.png');
+% b1=zeros(size(a,1),size(a,2),3,'uint8');
+% A=5;
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b1(i,j,:)=a(i,j,:)*A;
+%     end
+% end
+% b2=zeros(size(a,1),size(a,2),3,'uint8');
+% A=0.8;
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b2(i,j,:)=a(i,j,:)*A;
+%     end
+% end
+% imtool(a), imtool(b1), imtool(b2);
+
+%----------------------------------------------------------------
+% Brightness vs Contrast
+% a=imread('pepper.png');
+% b1=zeros(size(a,1),size(a,2),3,'uint8');
+% B=70;
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b1(i,j,:)=a(i,j,:)+B;
+%     end
+% end
+% b2=zeros(size(a,1),size(a,2),3,'uint8');
+% A=1.8;
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b2(i,j,:)=a(i,j,:)*A;
+%     end
+% end
+% imtool(a), imtool(b1), imtool(b2);
+
+%----------------------------------------------------------------
+% Brightness & Contrast
+% a=imread('pepper.png');
+% b1=zeros(size(a,1),size(a,2),3,'uint8');
+% B=70;
+% A=1.8;
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b1(i,j,:)=A*a(i,j,:)+B;
+%     end
+% end
+% b2=zeros(size(a,1),size(a,2),3,'uint8');
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b2(i,j,:)=a(i,j,:)*A;
+%     end
+% end
+% b3=zeros(size(a,1),size(a,2),3,'uint8');
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b3(i,j,:)=a(i,j,:)+B;
+%     end
+% end
+% b4=zeros(size(a,1),size(a,2),3,'uint8');
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b4(i,j,:)=A*(a(i,j,:)+B);
+%     end
+% end
+% imtool(a), imtool(b1), imtool(b2), imtool(b3), imtool(b4);
+
+%----------------------------------------------------------------
+% Negation
+%Color Image
+% a=imread('pepper.png');
+% b1=zeros(size(a,1),size(a,2),3,'uint8');
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b1(i,j,:)=255-a(i,j,:);
+%     end
+% end
+% imtool(a), imtool(b1);
+
+% Grayscale Image
+% a=imread('testgray.png');
+% b1=zeros(size(a,1),size(a,2),'uint8');
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%          b1(i,j)=255-a(i,j);
+%     end
+% end
+% imtool(a), imtool(b1);
+
+%----------------------------------------------------------------
