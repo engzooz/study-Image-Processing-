@@ -1,0 +1,412 @@
+=========================================================================
+شرح ملف Lecture_08.m  
+=========================================================================
+% image histogram -> تعليق عن الهيستوجرام (توزيع شدة الإضاءة في الصورة).
+% a=imread('Test5.png'); -> يقرأ Test5.png في a.
+% g=rgb2gray(a); -> يحول الصورة الملونة a إلى صورة رمادية g.
+% imtool(g), imhist(g); -> يعرض الصورة الرمادية g ويرسم الهيستوجرام الخاص بها.
+% a=imread('Test2.png'); -> يقرأ Test2.png في a.
+% g=rgb2gray(a); -> يحول a إلى رمادي g.
+% imtool(g), figure, imhist(g); -> يعرض g ويفتح نافذة figure جديدة لرسم الهيستوجرام.
+
+% image Test2.png may need more brightness -> تعديل إضاءة Test2.png ومتابعة الهيستوجرام.
+% a=imread('Test2.png'); -> يقرأ Test2.png في a.
+% g=rgb2gray(a); -> يحول a إلى رمادي g.
+% imtool(g), imhist(g); -> يعرض g والهيستوجرام قبل التعديل.
+% B=50; -> قيمة زيادة الإضاءة (+50).
+% for i=1:size(g,1) -> لوب على صفوف g.
+%     for j=1:size(g,2) -> لوب على أعمدة g.
+%          g(i,j)=g(i,j)+B; -> يزود 50 على كل بكسل.
+% imtool(g), figure, imhist(g); -> يعرض g بعد التفتيح والهيستوجرام الجديد في figure منفصل.
+
+% image Test2.png may need more brightness -> تعديل تباين Test2.png ومتابعة الهيستوجرام.
+% a=imread('Test2.png'); -> يقرأ Test2.png في a.
+% g=rgb2gray(a); -> يحول a إلى رمادي g.
+% imtool(g), figure, imhist(g); -> يعرض g والهيستوجرام الأصلي.
+% C=1.5; -> معامل التباين (1.5).
+% for i=1:size(g,1) -> لوب على صفوف g.
+%     for j=1:size(g,2) -> لوب على أعمدة g.
+%          g(i,j)=g(i,j)*C; -> يضرب كل بكسل في 1.5.
+% imtool(g), figure, imhist(g); -> يعرض g بعد تعديل التباين والهيستوجرام الجديد.
+
+%Histograme Equalization Gray Image -> معادلة الهيستوجرام لصورة رمادية لتحسين التباين.
+% a=imread('Test2.png'); -> يقرأ Test2.png في a.
+% g=rgb2gray(a); -> يحول a إلى رمادي g.
+% g1=histeq(g); -> يطبق معادلة الهيستوجرام على g وينتج g1.
+% imtool(g1),imtool(g),imhist(g1), figure, imhist(g); -> يعرض g1 وg وهيستوجرام g1 وهيستوجرام g في نافذة مستقلة.
+
+% Histograme Equalization Color Image -> معادلة الهيستوجرام لصورة ملونة قناة بقناة.
+% a=imread('Test2.png'); -> يقرأ Test2.png في a.
+% a1(:,:,1)=histeq(a(:,:,1)); -> يعادل هيستوجرام القناة الحمراء.
+% a1(:,:,2)=histeq(a(:,:,2)); -> يعادل هيستوجرام القناة الخضراء.
+% a1(:,:,3)=histeq(a(:,:,3)); -> يعادل هيستوجرام القناة الزرقاء.
+% imtool(a1),imtool(a); -> يعرض الصورة الناتجة a1 والأصلية a.
+% b=imread('Test5.png'); -> يقرأ Test5.png في b.
+% b1(:,:,1)=histeq(b(:,:,1)); -> يعادل هيستوجرام القناة الحمراء لـ b.
+% b1(:,:,2)=histeq(b(:,:,2)); -> يعادل هيستوجرام القناة الخضراء لـ b.
+% b1(:,:,3)=histeq(b(:,:,3)); -> يعادل هيستوجرام القناة الزرقاء لـ b.
+% imtool(b1),imtool(b); -> يعرض b1 وb.
+
+% rotate 90 to left -> تدوير الصورة 90 درجة عكس عقارب الساعة (لليسار).
+% A=imread('Test2.png'); -> يقرأ Test2.png في A.
+% imtool(A); -> يعرض الصورة الأصلية A.
+% for i=1:size(A,1) -> لوب على الصفوف.
+%     for j=1:size(A,2) -> لوب على الأعمدة.
+%         B(i,j,:)=A(j,size(A,1)+1-i,:); -> ينقل البكسل لموضعه الجديد بعد التدوير 90 لليسار.
+% imtool(B); -> يعرض الصورة المدورة B.
+
+% rotate 180 -> تدوير الصورة 180 درجة.
+% A=imread('GrayTest1.png'); -> يقرأ GrayTest1.png في A.
+% imtool(A); -> يعرض الصورة الأصلية A.
+% for i=1:size(A,1) -> لوب على الصفوف.
+%     for j=1:size(A,2) -> لوب على الأعمدة.
+%         B(i,j)=A(size(A,1)+1-i,size(A,2)+1-j); -> يعكس ترتيب الصفوف والأعمدة معاً لتدوير 180 درجة.
+% imtool(B); -> يعرض الصورة المدورة B.
+
+% Vertical Flipped Image -> قلب الصورة رأسياً (Vertical Flip).
+% A=imread('Test2.png'); -> يقرأ Test2.png في A.
+% imtool(A); -> يعرض الصورة الأصلية A.
+% for i=1:size(A,1) -> لوب على الصفوف.
+%     for j=1:size(A,2) -> لوب على الأعمدة.
+%         B(i,j,1:3)=A(size(A,1)+1-i,j,1:3); -> يعكس ترتيب الصفوف فقط مع ثبات الأعمدة.
+% imtool(B); -> يعرض الصورة المقلوبة رأسياً B.
+
+% Horizontal Flipped Image -> قلب الصورة أفقياً (Horizontal Flip).
+% A=imread('Test2.png'); -> يقرأ Test2.png في A.
+% imtool(A); -> يعرض الصورة الأصلية A.
+% for i=1:size(A,1) -> لوب على الصفوف.
+%     for j=1:size(A,2) -> لوب على الأعمدة.
+%         B(i,j,1:3)=A(i,size(A,2)+1-j,1:3); -> يعكس ترتيب الأعمدة فقط مع ثبات الصفوف.
+% imtool(B); -> يعرض الصورة المقلوبة أفقياً B.
+
+%Difference between flip and rotate 180 -> مقارنة بين القلب الرأسي والتدوير 180 درجة.
+% A=imread('Test2.png'); -> يقرأ Test2.png في A.
+% imtool(A); -> يعرض الصورة الأصلية A.
+% for i=1:size(A,1) -> لوب على الصفوف.
+%     for j=1:size(A,2) -> لوب على الأعمدة.
+%         B(i,j,1:3)=A(size(A,1)+1-i,j,1:3); % flip -> قلب رأسي في B.
+% imtool(B); -> يعرض B.
+% for i=1:size(A,1) -> لوب على الصفوف.
+%     for j=1:size(A,2) -> لوب على الأعمدة.
+%         C(i,j,1:3)=A(size(A,1)+1-i,size(A,2)+1-j,1:3); % rotate 180 -> تدوير 180 درجة في C.
+% imtool(C); -> يعرض C.
+
+% Transpose Image (Rotate 90 then flip vertical) -> تبديل الصفوف والأعمدة (Transpose).
+% A=imread('Test2.png'); -> يقرأ Test2.png في A.
+% imtool(A); -> يعرض الصورة الأصلية A.
+% for i=1:size(A,1) -> لوب على الصفوف.
+%     for j=1:size(A,2) -> لوب على الأعمدة.
+%         B(i,j,1)=A(j,i,1); -> يبدل إحداثي الصف والعمود للقناة الحمراء.
+%         B(i,j,2)=A(j,i,2); -> يبدل إحداثي الصف والعمود للقناة الخضراء.
+%         B(i,j,3)=A(j,i,3); -> يبدل إحداثي الصف والعمود للقناة الزرقاء.
+% imtool(B); -> يعرض النتيجة B.
+% A=imread('Test2.png'); -> يقرأ Test2.png في A.
+% imtool(A); -> يعرض الصورة الأصلية A.
+% B(:,:,1)=A(:,:,1)'; -> ينقل القناة الحمراء باستخدام مؤثر Transpose (').
+% B(:,:,2)=A(:,:,2)'; -> ينقل القناة الخضراء باستخدام مؤثر Transpose (').
+% B(:,:,3)=A(:,:,3)'; -> ينقل القناة الزرقاء باستخدام مؤثر Transpose (').
+% imtool(B); -> يعرض النتيجة B.
+
+%Slicing Image First type -> عزل/تقطيع لوني (Color Slicing) بتحويل البكسلات المطابقة لأبيض (255) والباقي لأسود (0).
+% I=imread('Test5.png'); -> يقرأ Test5.png في I.
+% K=zeros(size(I,1),size(I,2),3,'uint8'); -> مصفوفة أصفار بنفس أبعاد I وثلاث قنوات نوع uint8.
+% imtool(I); -> يعرض الصورة الأصلية I.
+% for i=1:size(I,1) -> لوب على الصفوف.
+%     for j=1:size(I,2) -> لوب على الأعمدة.
+%         if(I(i,j,1)>=150 && I(i,j,1)<225 && I(i,j,2)>=0 && I(i,j,2)<70 && I(i,j,3)>=0 && I(i,j,3)<50) -> يتحقق إذا كانت قيم R, G, B ضمن النطاق المحدد.
+%             K(i,j,:)=255; -> يجعل البكسل أبيض إذا تحقق الشرط.
+%         else -> وإلا.
+%             K(i,j,:)=0; -> يجعل البكسل أسود.
+% imtool(K); -> يعرض النتيجة K.
+
+%Slicing Image Second type -> الاحتفاظ بألوان البكسلات المطابقة وتغميق الباقي بطرح 150.
+% I=imread('Test5.png'); -> يقرأ Test5.png في I.
+% K=zeros(size(I,1),size(I,2),3,'uint8'); -> مصفوفة أصفار بنفس أبعاد I.
+% imtool(I); -> يعرض الصورة الأصلية I.
+% for i=1:size(I,1) -> لوب على الصفوف.
+%     for j=1:size(I,2) -> لوب على الأعمدة.
+%         if(I(i,j,1)>=150 && I(i,j,1)<225 && I(i,j,2)>=0 && I(i,j,2)<70 && I(i,j,3)>=0 && I(i,j,3)<50) -> شرط النطاق اللوني.
+%             K(i,j,:)=I(i,j,:); -> يبقي لون البكسل الأصلي كما هو.
+%         else -> خارج النطاق.
+%             K(i,j,:)=I(i,j,:)-150; -> يطرح 150 لتغميق بقية الصورة.
+% imtool(K); -> يعرض النتيجة K.
+
+% slicing with contrast -> الاحتفاظ بالبكسلات المطابقة وتقليل تباين الباقي بالضرب في 0.2.
+% I=imread('Test5.png'); -> يقرأ Test5.png في I.
+% K=zeros(size(I,1),size(I,2),3,'uint8'); -> مصفوفة أصفار بنفس أبعاد I.
+% imtool(I); -> يعرض الصورة الأصلية I.
+% for i=1:size(I,1) -> لوب على الصفوف.
+%     for j=1:size(I,2) -> لوب على الأعمدة.
+%         if(I(i,j,1)>=150 && I(i,j,1)<225 && I(i,j,2)>=0 && I(i,j,2)<70 && I(i,j,3)>=0 && I(i,j,3)<50) -> شرط النطاق اللوني.
+%             K(i,j,:)=I(i,j,:); -> يبقي البكسلات المطابقة كما هي.
+%         else -> خارج النطاق.
+%             K(i,j,:)=I(i,j,:)*0.2; -> يضرب باقي البكسلات في 0.2.
+% imtool(K); -> يعرض النتيجة K.
+
+% slicing with keeping pixels of interest only -> إبقاء البكسلات المطابقة وجعل الباقي أبيض (255).
+% I=imread('Test5.png'); -> يقرأ Test5.png في I.
+% K=zeros(size(I,1),size(I,2),3,'uint8'); -> مصفوفة أصفار بنفس أبعاد I.
+% imtool(I); -> يعرض الصورة الأصلية I.
+% for i=1:size(I,1) -> لوب على الصفوف.
+%     for j=1:size(I,2) -> لوب على الأعمدة.
+%         if(I(i,j,1)>=150 && I(i,j,1)<225 && I(i,j,2)>=0 && I(i,j,2)<70 && I(i,j,3)>=0 && I(i,j,3)<50) -> شرط النطاق اللوني.
+%             K(i,j,:)=I(i,j,:); -> يبقي لون البكسل الأصلي.
+%         else -> خارج النطاق.
+%             K(i,j,:)=255; -> يحول بقية البكسلات للأبيض.
+% imtool(K); -> يعرض النتيجة K.
+
+% slicing with change color for pixels of interest only -> تلوين البكسلات الداكنة المستهدفة بالأزرق [0,0,255].
+% I=imread('Test4.png'); -> يقرأ Test4.png في I.
+% K=zeros(size(I,1),size(I,2),3,'uint8'); -> مصفوفة أصفار بنفس أبعاد I.
+% imtool(I); -> يعرض الصورة الأصلية I.
+% for i=1:size(I,1) -> لوب على الصفوف.
+%     for j=1:size(I,2) -> لوب على الأعمدة.
+%         if(I(i,j,1)>=0 && I(i,j,1)<30 && I(i,j,2)>=0 && I(i,j,2)<30 && I(i,j,3)>=0 && I(i,j,3)<30) -> يتحقق إذا كانت R, G, B أقل من 30.
+%             K(i,j,:)=[0,0,255]; -> يغير لون البكسل المستهدف إلى أزرق صريح.
+%         else -> باقي البكسلات.
+%             K(i,j,:)=I(i,j,:); -> يحتفظ باللون الأصلي.
+% imtool(K); -> يعرض النتيجة K.
+
+%Slicing Image change text color -> تغيير لون النصوص الفاتحة/البيضاء تقريباً إلى أزرق [0,0,255].
+% I=imread('Test3.png'); -> يقرأ Test3.png في I.
+% K=zeros(size(I,1),size(I,2),3,'uint8'); -> مصفوفة أصفار بنفس أبعاد I.
+% imtool(I); -> يعرض الصورة الأصلية I.
+% for i=1:size(I,1) -> لوب على الصفوف.
+%     for j=1:size(I,2) -> لوب على الأعمدة.
+%         if(I(i,j,1)==255 && I(i,j,2)==255 && I(i,j,3)<235) -> شرط يطابق بكسلات محددة بقيم R=255 وG=255 وB<235.
+%             K(i,j,:)=[0,0,255]; -> يلون البكسلات المطابقة بالأزرق.
+%         else -> باقي البكسلات.
+%             K(i,j,:)=I(i,j,:); -> يحتفظ باللون الأصلي.
+% imtool(K); -> يعرض النتيجة K.
+
+
+=========================================================================
+كود Lecture_08.m كامل بدون شرح
+=========================================================================
+% image histogram
+% a=imread('Test5.png');
+% g=rgb2gray(a);
+% imtool(g), imhist(g);
+% 
+% a=imread('Test2.png');
+% g=rgb2gray(a);
+% imtool(g), figure, imhist(g);
+
+% image Test2.png may need more brightness
+% a=imread('Test2.png');
+% g=rgb2gray(a);
+% imtool(g), imhist(g);
+% B=50;
+% for i=1:size(g,1)
+%     for j=1:size(g,2)
+%          g(i,j)=g(i,j)+B;
+%     end
+% end
+% imtool(g), figure, imhist(g);
+
+% image Test2.png may need more brightness
+% a=imread('Test2.png');
+% g=rgb2gray(a);
+% imtool(g), figure, imhist(g);
+% C=1.5;
+% for i=1:size(g,1)
+%     for j=1:size(g,2)
+%          g(i,j)=g(i,j)*C;
+%     end
+% end
+% imtool(g), figure, imhist(g);
+
+%Histograme Equalization Gray Image
+% a=imread('Test2.png');
+% g=rgb2gray(a);
+% g1=histeq(g);
+% imtool(g1),imtool(g),imhist(g1), figure, imhist(g);
+
+% Histograme Equalization Color Image
+% a=imread('Test2.png');
+% a1(:,:,1)=histeq(a(:,:,1));
+% a1(:,:,2)=histeq(a(:,:,2));
+% a1(:,:,3)=histeq(a(:,:,3));
+% imtool(a1),imtool(a);
+% 
+% b=imread('Test5.png');
+% b1(:,:,1)=histeq(b(:,:,1));
+% b1(:,:,2)=histeq(b(:,:,2));
+% b1(:,:,3)=histeq(b(:,:,3));
+% imtool(b1),imtool(b);
+
+%----------------------------------------------------------------
+% rotate 90 to left
+% A=imread('Test2.png');
+% imtool(A);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         B(i,j,:)=A(j,size(A,1)+1-i,:);
+%     end
+% end
+% imtool(B);
+
+%----------------------------------------------------------------
+% rotate 180 
+% A=imread('GrayTest1.png');
+% imtool(A);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         B(i,j)=A(size(A,1)+1-i,size(A,2)+1-j);
+%     end
+% end
+% imtool(B);
+
+%----------------------------------------------------------------
+% Vertical Flipped Image
+% A=imread('Test2.png');
+% imtool(A);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         B(i,j,1:3)=A(size(A,1)+1-i,j,1:3);
+%     end
+% end
+% imtool(B);
+
+%----------------------------------------------------------------
+% Horizontal Flipped Image
+% A=imread('Test2.png');
+% imtool(A);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         B(i,j,1:3)=A(i,size(A,2)+1-j,1:3);
+%     end
+% end
+% imtool(B);
+
+%----------------------------------------------------------------
+%Difference between flip and rotate 180
+% A=imread('Test2.png');
+% imtool(A);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         B(i,j,1:3)=A(size(A,1)+1-i,j,1:3); % flip
+%     end
+% end
+% imtool(B);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         C(i,j,1:3)=A(size(A,1)+1-i,size(A,2)+1-j,1:3); % rotate 180
+%     end
+% end
+% imtool(C);
+
+%----------------------------------------------------------------
+% Transpose Image (Rotate 90 then flip vertical)
+% A=imread('Test2.png');
+% imtool(A);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         B(i,j,1)=A(j,i,1);
+%         B(i,j,2)=A(j,i,2);
+%         B(i,j,3)=A(j,i,3);
+%     end
+% end
+% imtool(B);
+% 
+% A=imread('Test2.png');
+% imtool(A);
+% B(:,:,1)=A(:,:,1)';
+% B(:,:,2)=A(:,:,2)';
+% B(:,:,3)=A(:,:,3)';
+% imtool(B);
+
+%----------------------------------------------------------------
+%Slicing Image First type
+% I=imread('Test5.png');  
+% K=zeros(size(I,1),size(I,2),3,'uint8');
+% imtool(I);
+% for i=1:size(I,1)
+%     for j=1:size(I,2)
+%         if(I(i,j,1)>=150 && I(i,j,1)<225 && I(i,j,2)>=0 && I(i,j,2)<70 && I(i,j,3)>=0 && I(i,j,3)<50)
+%             K(i,j,:)=255;
+%         else
+%             K(i,j,:)=0;
+%         end
+%     end
+% end
+% imtool(K);
+
+%----------------------------------------------------------------
+%Slicing Image Second type
+% I=imread('Test5.png');  
+% K=zeros(size(I,1),size(I,2),3,'uint8');
+% imtool(I);
+% for i=1:size(I,1)
+%     for j=1:size(I,2)
+%         if(I(i,j,1)>=150 && I(i,j,1)<225 && I(i,j,2)>=0 && I(i,j,2)<70 && I(i,j,3)>=0 && I(i,j,3)<50)
+%             K(i,j,:)=I(i,j,:);
+%         else
+%             K(i,j,:)=I(i,j,:)-150;
+%         end
+%     end
+% end
+% imtool(K);
+
+%----------------------------------------------------------------
+% other examples of slicing
+
+% slicing with contrast
+% I=imread('Test5.png');  
+% K=zeros(size(I,1),size(I,2),3,'uint8');
+% imtool(I);
+% for i=1:size(I,1)
+%     for j=1:size(I,2)
+%         if(I(i,j,1)>=150 && I(i,j,1)<225 && I(i,j,2)>=0 && I(i,j,2)<70 && I(i,j,3)>=0 && I(i,j,3)<50)
+%             K(i,j,:)=I(i,j,:);
+%         else
+%             K(i,j,:)=I(i,j,:)*0.2;
+%         end
+%     end
+% end
+% imtool(K);
+
+% slicing with keeping pixels of interest only
+% I=imread('Test5.png');  
+% K=zeros(size(I,1),size(I,2),3,'uint8');
+% imtool(I);
+% for i=1:size(I,1)
+%     for j=1:size(I,2)
+%         if(I(i,j,1)>=150 && I(i,j,1)<225 && I(i,j,2)>=0 && I(i,j,2)<70 && I(i,j,3)>=0 && I(i,j,3)<50)
+%             K(i,j,:)=I(i,j,:);
+%         else
+%             K(i,j,:)=255;
+%         end
+%     end
+% end
+% imtool(K);
+
+% slicing with change color for pixels of interest only
+% I=imread('Test4.png');  
+% K=zeros(size(I,1),size(I,2),3,'uint8');
+% imtool(I);
+% for i=1:size(I,1)
+%     for j=1:size(I,2)
+%         if(I(i,j,1)>=0 && I(i,j,1)<30 && I(i,j,2)>=0 && I(i,j,2)<30 && I(i,j,3)>=0 && I(i,j,3)<30)
+%             K(i,j,:)=[0,0,255];
+%         else
+%             K(i,j,:)=I(i,j,:);
+%         end
+%     end
+% end
+% imtool(K);
+
+%Slicing Image change text color
+% I=imread('Test3.png');  
+% K=zeros(size(I,1),size(I,2),3,'uint8');
+% imtool(I);
+% for i=1:size(I,1)
+%     for j=1:size(I,2)
+%         if(I(i,j,1)==255 && I(i,j,2)==255 && I(i,j,3)<235)
+%             K(i,j,:)=[0,0,255];
+%         else
+%             K(i,j,:)=I(i,j,:);
+%         end
+%     end
+% end
+% imtool(K);
