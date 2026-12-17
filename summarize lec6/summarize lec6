@@ -1,0 +1,285 @@
+=========================================================================
+شرح ملف Lecture_06.m
+=========================================================================
+% zoom using pixel replication method (Grayscale Image) -> تعليق عن تكبير صورة رمادية بطريقة تكرار البكسل.
+% A=imread('GrayTest1.png'); -> يقرأ GrayTest1.png في A.
+% b = zeros(400, 400, 'uint8'); -> مصفوفة أصفار 400×400 نوع uint8 لتكبير صورة 200×200 للضعف.
+% imtool(A); -> يعرض الصورة الأصلية A.
+% for i=1:200 -> لوب على الصفوف 1:200.
+%     for j=1:200 -> لوب على الأعمدة 1:200.
+%         b(2*i-1, 2*j-1)=A(i,j); -> ينسخ البكسل الأصلي لموضع فردي-فردي في b.
+%         b(2*i-1, 2*j)=A(i,j); -> ينسخ نفس البكسل لموضع فردي-زوجي.
+%         b(2*i, 2*j-1)=A(i,j); -> ينسخ نفس البكسل لموضع زوجي-فردي.
+%         b(2*i, 2*j)=A(i,j); -> ينسخ نفس البكسل لموضع زوجي-زوجي (مربع 2×2 بنفس القيمة).
+% imtool(b); -> يعرض الصورة المكبرة b.
+
+% zoom using pixel replication method (Color Image) -> تكبير صورة ملونة RGB بتكرار البكسل.
+% a=imread('Test1.png'); -> يقرأ Test1.png في a.
+% b = zeros(400, 400, 3, 'uint8'); -> مصفوفة RGB 400×400×3 نوع uint8.
+% imtool(a); -> يعرض الصورة الملونة الأصلية.
+% for i=1:200 -> لوب على الصفوف 1:200.
+%     for j=1:200 -> لوب على الأعمدة 1:200.
+%         b(2*i-1,2*j-1,:)=a(i,j,:); -> ينسخ القنوات الثلاث لبكسل (i,j) للموضع الفردي-الفردي.
+%         b(2*i-1,2*j,:)=a(i,j,:); -> ينسخ القنوات الثلاث للموضع الفردي-الزوجي.
+%         b(2*i,2*j-1,:)=a(i,j,:); -> ينسخ القنوات الثلاث للموضع الزوجي-الفردي.
+%         b(2*i,2*j,:)=a(i,j,:); -> ينسخ القنوات الثلاث للموضع الزوجي-الزوجي.
+% imtool(b); -> يعرض الصورة الملونة المكبرة b.
+
+% zoom using pixel replication method (Color Image) - zoom factor -> تكبير صورة ملونة بمعامل z.
+% a=imread('Test1.png'); -> يقرأ Test1.png في a.
+% z = 4; -> يحدد معامل التكبير z = 4.
+% b = zeros(size(a,1)*z, size(a,2)*z, 3, 'uint8'); -> مصفوفة بأبعاد مضاعفة في z وبثلاث قنوات نوع uint8.
+% imtool(a); -> يعرض الصورة الأصلية.
+% for i=1:size(a,1) -> لوب على كل صفوف a.
+%     for j=1:size(a,2) -> لوب على كل أعمدة a.
+%         b(z*i-1,z*j-1,:)=a(i,j,:); -> يضع قيمة البكسل في إحداثي معتمد على z.
+%         b(z*i-1,z*j,:)=a(i,j,:); -> يضع قيمة البكسل في إحداثي مجاور.
+%         b(z*i,z*j-1,:)=a(i,j,:); -> يضع قيمة البكسل في إحداثي صف تالٍ.
+%         b(z*i,z*j,:)=a(i,j,:); -> يضع قيمة البكسل في إحداثي صف وعمود تاليين.
+% imtool(b); -> يعرض الصورة المكبرة b.
+
+% zoom using zero-order hold method (Grayscale Image) -> تكبير صورة رمادية بحساب المتوسط بين البكسلات.
+% b = zeros(4, 4, 'uint8'); -> مصفوفة صغيرة 4×4 نوع uint8.
+% for i=1:4 -> لوب على الصفوف 1:4.
+%     for j=1:4 -> لوب على الأعمدة 1:4.
+%         b(i,j)=i*j; -> يملأ المصفوفة بحاصل ضرب i*j.
+% imwrite(b, 'small_gray.png'); -> يحفظ المصفوفة كصورة small_gray.png.
+
+% A=imread('small_gray.png'); -> يقرأ small_gray.png في A.
+% b = zeros(size(A,1)*2-1, size(A,2)*2-1, 'uint8'); -> مصفوفة بأبعاد (2*N - 1) لترك فراغات بين البكسلات الأصلية.
+% imtool(A); -> يعرض الصورة الأصلية A.
+% for i=1:size(A,1) -> لوب على صفوف A.
+%     for j=1:size(A,2) -> لوب على أعمدة A.
+%         b(2*i-1, 2*j-1)=A(i,j); -> يضع بكسلات A في المواضع الفردية فقط.
+% for i=1:2:size(b,1) -> لوب على الصفوف الفردية في b.
+%     for j=2:2:size(b,2) -> لوب على الأعمدة الزوجية في b.
+%         b(i,j)=b(i,j-1)/2+b(i,j+1)/2; -> يملأ الفراغات الأفقية بمتوسط البكسل السابق والتالي.
+% for i=2:2:size(b,1)-1 -> لوب على الصفوف الزوجية الداخلية في b.
+%     for j=1:size(b,2) -> لوب على كل أعمدة b.
+%         b(i,j)=b(i-1,j)/2+b(i+1,j)/2; -> يملأ الفراغات الرأسية بمتوسط البكسل الأعلى والأسفل.
+% imtool(b); -> يعرض النتيجة b.
+
+% A=imread('GrayTest1.png'); -> يقرأ GrayTest1.png في A.
+% b = zeros(size(A,1)*2-1, size(A,2)*2-1, 'uint8'); -> مصفوفة بأبعاد (2*N - 1) نوع uint8.
+% imtool(A); -> يعرض GrayTest1.png.
+% for i=1:size(A,1) -> لوب على صفوف A.
+%     for j=1:size(A,2) -> لوب على أعمدة A.
+%         b(2*i-1, 2*j-1)=A(i,j); -> ينسخ بكسلات A للمواضع الفردية.
+% for i=1:2:size(b,1) -> لوب على الصفوف الفردية.
+%     for j=2:2:size(b,2) -> لوب على الأعمدة الزوجية.
+%         b(i,j)=b(i,j-1)/2+b(i,j+1)/2; -> يحسب المتوسط الأفقي للبكسلات المجاورة.
+% for i=2:2:size(b,1)-1 -> لوب على الصفوف الزوجية الداخلية.
+%     for j=1:size(b,2) -> لوب على الأعمدة.
+%         b(i,j)=b(i-1,j)/2+b(i+1,j)/2; -> يحسب المتوسط الرأسي للبكسلات المجاورة.
+% imtool(b); -> يعرض النتيجة b.
+
+% A=imread('Test1.png'); -> يقرأ Test1.png الملونة في A.
+% b = zeros(size(A,1)*2-1, size(A,2)*2-1, 3, 'uint8'); -> مصفوفة RGB بأبعاد (2*N - 1) نوع uint8.
+% imtool(A); -> يعرض Test1.png.
+% for i=1:size(A,1) -> لوب على صفوف A.
+%     for j=1:size(A,2) -> لوب على أعمدة A.
+%         b(2*i-1, 2*j-1,:)=A(i,j,:); -> ينسخ القنوات الثلاث للمواضع الفردية في b.
+% for i=1:2:size(b,1) -> لوب على الصفوف الفردية.
+%     for j=2:2:size(b,2) -> لوب على الأعمدة الزوجية.
+%         b(i,j,:)=b(i,j-1,:)/2+b(i,j+1,:)/2; -> يحسب المتوسط الأفقي لكل قناة لونية.
+% for i=2:2:size(b,1)-1 -> لوب على الصفوف الزوجية الداخلية.
+%     for j=1:size(b,2) -> لوب على الأعمدة.
+%         b(i,j,:)=b(i-1,j,:)/2+b(i+1,j,:)/2; -> يحسب المتوسط الرأسي لكل قناة لونية.
+% imtool(b); -> يعرض الصورة الملونة المكبرة b.
+
+% comparing zoom methods as a function -> مقارنة طريقتي التكبير كدوال.
+% function b = zoomMethod_1(a) -> تعريف دالة zoomMethod_1 للتكبير بتكرار البكسل.
+%     z = 2; -> معامل التكبير 2.
+%     b = zeros(size(a,1)*z, size(a,2)*z, 3, 'uint8'); -> مصفوفة ناتج بأبعاد مضاعفة وثلاث قنوات.
+%     for i=1:size(a,1) -> لوب على صفوف a.
+%         for j=1:size(a,2) -> لوب على أعمدة a.
+%             b(z*i-1,z*j-1,:)=a(i,j,:); -> ينسخ البكسل لموضع (فردي، فردي).
+%             b(z*i-1,z*j,:)=a(i,j,:); -> ينسخ البكسل لموضع (فردي، زوجي).
+%             b(z*i,z*j-1,:)=a(i,j,:); -> ينسخ البكسل لموضع (زوجي، فردي).
+%             b(z*i,z*j,:)=a(i,j,:); -> ينسخ البكسل لموضع (زوجي، زوجي).
+%     imtool(b); -> يعرض الصورة الناتجة.
+
+% function b = zoomMethod_2(A) -> تعريف دالة zoomMethod_2 للتكبير بحساب المتوسط بين البكسلات.
+%     b = zeros(size(A,1)*2-1, size(A,2)*2-1, 3, 'uint8'); -> مصفوفة ناتج بأبعاد (2*N - 1) وثلاث قنوات.
+%     for i=1:size(A,1) -> لوب على صفوف A.
+%         for j=1:size(A,2) -> لوب على أعمدة A.
+%             b(2*i-1, 2*j-1,:)=A(i,j,:); -> يضع البكسلات الأصلية في المواضع الفردية.
+%     for i=1:2:size(b,1) -> لوب على الصفوف الفردية.
+%         for j=2:2:size(b,2) -> لوب على الأعمدة الزوجية.
+%             b(i,j,:)=b(i,j-1,:)/2+b(i,j+1,:)/2; -> يملأ الفجوات الأفقية بالمتوسط.
+%     for i=2:2:size(b,1)-1 -> لوب على الصفوف الزوجية الداخلية.
+%         for j=1:size(b,2) -> لوب على الأعمدة.
+%             b(i,j,:)=b(i-1,j,:)/2+b(i+1,j,:)/2; -> يملأ الفجوات الرأسية بالمتوسط.
+%     imtool(b); -> يعرض الصورة الناتجة.
+
+% A=imread('Test1.png'); -> يقرأ Test1.png في A.
+% imtool(A); -> يعرض الصورة الأصلية.
+% b1=zoomMethod_1(A); -> تكبير أول بطريقة zoomMethod_1.
+% b2=zoomMethod_2(A); -> تكبير أول بطريقة zoomMethod_2.
+% b3=zoomMethod_1(b1); -> تكبير ثانٍ على ناتج b1.
+% b4=zoomMethod_2(b2); -> تكبير ثانٍ على ناتج b2.
+% b5=zoomMethod_1(b3); -> تكبير ثالث على ناتج b3.
+% b6=zoomMethod_2(b4); -> تكبير ثالث على ناتج b4.
+
+
+=========================================================================
+كود Lecture_06.m كامل بدون شرح
+=========================================================================
+% zoom using pixel replication method (Grayscale Image)
+% A=imread('GrayTest1.png');
+% b = zeros(400, 400, 'uint8');
+% imtool(A);
+% for i=1:200
+%     for j=1:200
+%         b(2*i-1, 2*j-1)=A(i,j);
+%         b(2*i-1, 2*j)=A(i,j);
+%         b(2*i, 2*j-1)=A(i,j);
+%         b(2*i, 2*j)=A(i,j);
+%     end
+% end
+% imtool(b);
+
+% zoom using pixel replication method (Color Image)
+% a=imread('Test1.png');
+% b = zeros(400, 400, 3, 'uint8');
+% imtool(a);
+% for i=1:200
+%     for j=1:200
+%         b(2*i-1,2*j-1,:)=a(i,j,:);
+%         b(2*i-1,2*j,:)=a(i,j,:);
+%         b(2*i,2*j-1,:)=a(i,j,:);
+%         b(2*i,2*j,:)=a(i,j,:);
+%     end
+% end
+% imtool(b); 
+
+% zoom using pixel replication method (Color Image) - zoom factor
+% a=imread('Test1.png');
+% z = 4;
+% b = zeros(size(a,1)*z, size(a,2)*z, 3, 'uint8');
+% imtool(a);
+% for i=1:size(a,1)
+%     for j=1:size(a,2)
+%         b(z*i-1,z*j-1,:)=a(i,j,:);
+%         b(z*i-1,z*j,:)=a(i,j,:);
+%         b(z*i,z*j-1,:)=a(i,j,:);
+%         b(z*i,z*j,:)=a(i,j,:);
+%     end
+% end
+% imtool(b); 
+
+%------------------------------------------------
+% zoom using zero-order hold method (Grayscale Image)
+% b = zeros(4, 4, 'uint8');
+% for i=1:4
+%     for j=1:4
+%         b(i,j)=i*j;
+%     end
+% end
+% imwrite(b, 'small_gray.png');
+
+% A=imread('small_gray.png');
+% b = zeros(size(A,1)*2-1, size(A,2)*2-1, 'uint8');
+% imtool(A);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         b(2*i-1, 2*j-1)=A(i,j);
+%     end
+% end
+% for i=1:2:size(b,1)
+%     for j=2:2:size(b,2)
+%         b(i,j)=b(i,j-1)/2+b(i,j+1)/2;
+%     end
+% end
+% for i=2:2:size(b,1)-1
+%     for j=1:size(b,2)
+%         b(i,j)=b(i-1,j)/2+b(i+1,j)/2;
+%     end
+% end
+% imtool(b);
+
+% A=imread('GrayTest1.png');
+% b = zeros(size(A,1)*2-1, size(A,2)*2-1, 'uint8');
+% imtool(A);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         b(2*i-1, 2*j-1)=A(i,j);
+%     end
+% end
+% for i=1:2:size(b,1)
+%     for j=2:2:size(b,2)
+%         b(i,j)=b(i,j-1)/2+b(i,j+1)/2;
+%     end
+% end
+% for i=2:2:size(b,1)-1
+%     for j=1:size(b,2)
+%         b(i,j)=b(i-1,j)/2+b(i+1,j)/2;
+%     end
+% end
+% imtool(b);
+
+% A=imread('Test1.png');
+% b = zeros(size(A,1)*2-1, size(A,2)*2-1, 3, 'uint8');
+% imtool(A);
+% for i=1:size(A,1)
+%     for j=1:size(A,2)
+%         b(2*i-1, 2*j-1,:)=A(i,j,:);
+%     end
+% end
+% for i=1:2:size(b,1)
+%     for j=2:2:size(b,2)
+%         b(i,j,:)=b(i,j-1,:)/2+b(i,j+1,:)/2;
+%     end
+% end
+% for i=2:2:size(b,1)-1
+%     for j=1:size(b,2)
+%         b(i,j,:)=b(i-1,j,:)/2+b(i+1,j,:)/2;
+%     end
+% end
+% imtool(b);
+
+%------------------------------------------------
+% comparing zoom methods as a function
+
+% function b = zoomMethod_1(a)
+%     z = 2;
+%     b = zeros(size(a,1)*z, size(a,2)*z, 3, 'uint8');
+%     for i=1:size(a,1)
+%         for j=1:size(a,2)
+%             b(z*i-1,z*j-1,:)=a(i,j,:);
+%             b(z*i-1,z*j,:)=a(i,j,:);
+%             b(z*i,z*j-1,:)=a(i,j,:);
+%             b(z*i,z*j,:)=a(i,j,:);
+%         end
+%     end
+%     imtool(b); 
+% end
+
+% function b = zoomMethod_2(A)
+%     b = zeros(size(A,1)*2-1, size(A,2)*2-1, 3, 'uint8');
+%     for i=1:size(A,1)
+%         for j=1:size(A,2)
+%             b(2*i-1, 2*j-1,:)=A(i,j,:);
+%         end
+%     end
+%     for i=1:2:size(b,1)
+%         for j=2:2:size(b,2)
+%             b(i,j,:)=b(i,j-1,:)/2+b(i,j+1,:)/2;
+%         end
+%     end
+%     for i=2:2:size(b,1)-1
+%         for j=1:size(b,2)
+%             b(i,j,:)=b(i-1,j,:)/2+b(i+1,j,:)/2;
+%         end
+%     end
+%     imtool(b);
+% end
+
+% A=imread('Test1.png');
+% imtool(A);
+% b1=zoomMethod_1(A);
+% b2=zoomMethod_2(A);
+% b3=zoomMethod_1(b1);
+% b4=zoomMethod_2(b2);
+% b5=zoomMethod_1(b3);
+% b6=zoomMethod_2(b4);
